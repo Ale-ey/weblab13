@@ -1,0 +1,435 @@
+.guest-list-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.guest-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.guest-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out both;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.guest-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.guest-item:hover {
+    border-color: rgba(102, 126, 234, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.guest-item:hover::before {
+    width: 100%;
+    opacity: 0.1;
+}
+
+/* Confirmed guests styling */
+.guest-item.confirmed {
+    border-left: 4px solid #4caf50;
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+.guest-item.confirmed::before {
+    background: linear-gradient(180deg, #4caf50 0%, #45a049 100%);
+}
+
+.guest-item.unconfirmed {
+    border-left: 4px solid rgba(255, 152, 0, 0.6);
+}
+
+.guest-item.unconfirmed::before {
+    background: linear-gradient(180deg, #ff9800 0%, #f57c00 100%);
+}
+
+/* Guest details section */
+.guest-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.guest-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: rgba(255, 255, 255, 0.95);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.guest-name::before {
+    content: '👤';
+    font-size: 1rem;
+}
+
+.guest-email {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.guest-email::before {
+    content: '✉️';
+    font-size: 0.85rem;
+}
+
+.rsvp-status {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    width: fit-content;
+    transition: all 0.3s ease;
+}
+
+.status-confirmed {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(76, 175, 80, 0.1) 100%);
+    color: #4caf50;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+}
+
+.status-pending {
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.2) 0%, rgba(255, 152, 0, 0.1) 100%);
+    color: #ff9800;
+    border: 1px solid rgba(255, 152, 0, 0.3);
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.2);
+}
+
+/* Guest actions buttons */
+.guest-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.guest-actions button {
+    padding: 0.7rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 2px solid;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.guest-actions button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.guest-actions button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.rsvp-button {
+    flex: 1;
+    min-width: 150px;
+    border-color: rgba(76, 175, 80, 0.4);
+    color: #4caf50;
+}
+
+.rsvp-button:hover {
+    border-color: #4caf50;
+    background: rgba(76, 175, 80, 0.15);
+    color: #4caf50;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.edit-button {
+    border-color: rgba(33, 150, 243, 0.4);
+    color: #2196f3;
+}
+
+.edit-button:hover {
+    border-color: #2196f3;
+    background: rgba(33, 150, 243, 0.15);
+    color: #2196f3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+.remove-button {
+    border-color: rgba(244, 67, 54, 0.4);
+    color: #f44336;
+}
+
+.remove-button:hover {
+    border-color: #f44336;
+    background: rgba(244, 67, 54, 0.15);
+    color: #f44336;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+/* Edit mode styles */
+.edit-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: expand 0.3s ease-out;
+}
+
+@keyframes expand {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.edit-input {
+    padding: 0.85rem 1.1rem;
+    font-size: 1rem;
+    border: 2px solid rgba(33, 150, 243, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    color: inherit;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.edit-input:hover {
+    border-color: rgba(33, 150, 243, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: #2196f3;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.1), 0 4px 12px rgba(33, 150, 243, 0.2);
+    transform: translateY(-2px);
+}
+
+.edit-buttons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.save-button,
+.cancel-button {
+    flex: 1;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 2px solid;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.save-button {
+    background: rgba(76, 175, 80, 0.1);
+    border-color: rgba(76, 175, 80, 0.4);
+    color: #4caf50;
+}
+
+.save-button:hover {
+    border-color: #4caf50;
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.cancel-button {
+    background: rgba(128, 128, 128, 0.1);
+    border-color: rgba(128, 128, 128, 0.4);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.cancel-button:hover {
+    border-color: rgba(128, 128, 128, 0.6);
+    background: rgba(128, 128, 128, 0.2);
+    color: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+}
+
+/* Empty state message */
+.empty-message {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+    .guest-item {
+        border-color: rgba(0, 0, 0, 0.1);
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    
+    .guest-item:hover {
+        border-color: rgba(102, 126, 234, 0.5);
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+    
+    .guest-item.confirmed {
+        background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(255, 255, 255, 0.9) 100%);
+    }
+    
+    .guest-name {
+        color: #1a1a1a;
+    }
+    
+    .guest-email {
+        color: rgba(0, 0, 0, 0.6);
+    }
+    
+    .status-pending {
+        background: linear-gradient(135deg, rgba(255, 152, 0, 0.15) 0%, rgba(255, 152, 0, 0.05) 100%);
+        color: #f57c00;
+    }
+    
+    .guest-actions button {
+        background: rgba(0, 0, 0, 0.02);
+    }
+    
+    .edit-input {
+        background: rgba(255, 255, 255, 0.9);
+        color: #1a1a1a;
+        border-color: rgba(33, 150, 243, 0.3);
+    }
+    
+    .edit-input:hover {
+        background: rgba(255, 255, 255, 1);
+    }
+    
+    .edit-input:focus {
+        background: rgba(255, 255, 255, 1);
+    }
+    
+    .save-button {
+        background: rgba(76, 175, 80, 0.1);
+    }
+    
+    .cancel-button {
+        background: rgba(0, 0, 0, 0.05);
+        color: rgba(0, 0, 0, 0.7);
+    }
+    
+    .cancel-button:hover {
+        color: rgba(0, 0, 0, 0.9);
+    }
+    
+    .empty-message {
+        color: rgba(0, 0, 0, 0.5);
+        background: rgba(0, 0, 0, 0.02);
+        border-color: rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .guest-item {
+        padding: 1.25rem;
+    }
+    
+    .guest-actions {
+        flex-direction: column;
+    }
+    
+    .guest-actions button {
+        width: 100%;
+    }
+}
